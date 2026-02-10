@@ -1,0 +1,41 @@
+name: CustomEnchants
+version: 1.0.0
+main: me.customenchants.Main
+api-version: 1.16
+authors: [ReallyTime]
+description: Плагин кастомных зачарований с улучшенной наковальней
+website: https://example.com
+softdepend: [WorldGuard, Vault, PlaceholderAPI, GriefPrevention]
+
+permissions:
+  customenchants.use:
+    description: Разрешает использовать основные функции плагина
+    default: true
+  customenchants.give:
+    description: Разрешает выдавать книги зачарований
+    default: op
+  customenchants.admin:
+    description: Полный доступ к административным командам
+    default: op
+  customenchants.bypass.cost:
+    description: Обход стоимости в наковальне
+    default: op
+  customenchants.bypass.limit:
+    description: Обход ограничений уровней зачарований
+    default: op
+  customenchants.bypass.cooldown:
+    description: Обход задержек плагина
+    default: op
+  customenchants.bypass.regions:
+    description: Обход проверки регионов
+    default: op
+
+commands:
+  customenchants:
+    description: Основная команда плагина
+    usage: /<command> [give|reload|list|anvil|gui|info|help]
+    aliases: [ce, cenchant]
+  ce:
+    description: Короткая версия команды /customenchants
+    usage: /<command> [give|reload|list|anvil|gui|info|help]
+    aliases: [customenchants, cenchant]
