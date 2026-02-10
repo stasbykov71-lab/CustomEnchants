@@ -1,0 +1,426 @@
+# CustomEnchants Configuration v1.0.0
+# Все настройки перезагружаются командой /ce reload
+
+# Основные настройки плагина
+plugin:
+  enabled: true
+  debug: false
+  language: ru_RU
+  update-checker: true
+  auto-save: true
+  save-interval: 600 # в секундах
+
+# Зачарования для оружия
+enchantments:
+  vampirism:
+    enabled: true
+    max-level: 5
+    heal-percent-per-level: 5.0
+    max-heal-per-hit: 5.0
+    chance: 100.0
+    show-effects: true
+    show-message: false
+    
+  poison:
+    enabled: true
+    max-level: 3
+    duration-per-level: 3
+    amplifier-per-level: 1
+    chance: 30.0
+    
+  experience:
+    enabled: true
+    max-level: 5
+    multiplier-per-level: 0.2
+    chance: 100.0
+    
+  detection:
+    enabled: true
+    max-level: 3
+    glow-duration: 10
+    slowness-level: 1
+    slowness-duration: 5
+    chance: 25.0
+    
+  oxidation:
+    enabled: true
+    max-level: 3
+    durability-damage: 5
+    chance: 20.0
+    affect-player-armor-only: true
+    
+  flash:
+    enabled: true
+    max-level: 3
+    speed-duration: 5
+    speed-level: 1
+    chance: 15.0
+    
+  drill:
+    enabled: true
+    max-level: 3
+    radius: 1
+    durability-cost-multiplier: 2.0
+    check-regions: true
+    show-particles: true
+    allowed-blocks:
+      - "*_ORE"
+      - STONE
+      - COBBLESTONE
+      - NETHERRACK
+      - END_STONE
+      - BLACKSTONE
+      - BASALT
+      
+  bulldozer:
+    enabled: true
+    max-level: 3
+    radius: 1
+    durability-cost-multiplier: 1.5
+    check-regions: true
+    allowed-blocks:
+      - DIRT
+      - GRASS_BLOCK
+      - SAND
+      - GRAVEL
+      - CLAY
+      - SOUL_SAND
+      - SOUL_SOIL
+      
+  megabulldozer:
+    enabled: true
+    max-uses: 5
+    radius: 2
+    durability-cost-multiplier: 3.0
+    show-remaining-uses: true
+    
+  godtouch:
+    enabled: true
+    max-level: 1
+    spawner-drop-chance: 100.0
+    requires-silk-touch: false
+    
+  autosmelt:
+    enabled: true
+    max-level: 1
+    show-effects: true
+    smelt-food: true
+    smelt-ores: true
+    
+  repair:
+    enabled: true
+    max-level: 5
+    chance-per-level: 2.0
+    durability-saved: 1
+    
+  veinminer:
+    enabled: true
+    max-level: 3
+    max-blocks: 64
+    check-same-type: true
+    durability-cost-per-block: 0.5
+    allowed-ores:
+      - COAL_ORE
+      - IRON_ORE
+      - GOLD_ORE
+      - DIAMOND_ORE
+      - EMERALD_ORE
+      - REDSTONE_ORE
+      - LAPIS_ORE
+      - NETHER_QUARTZ_ORE
+      - NETHER_GOLD_ORE
+      - ANCIENT_DEBRIS
+      
+  lumberjack:
+    enabled: true
+    max-level: 1
+    max-logs: 200
+    check-leaves: true
+    durability-cost-per-log: 0.3
+    allowed-logs:
+      - "*_LOG"
+      - "*_WOOD"
+      
+  planter:
+    enabled: true
+    max-level: 1
+    auto-replant: true
+    require-seeds: true
+    crops:
+      - WHEAT
+      - POTATOES
+      - CARROTS
+      - BEETROOTS
+      - NETHER_WART
+      
+  dodge:
+    enabled: true
+    max-level: 4
+    base-chance: 1.0
+    chance-per-level: 2.0
+    requires-full-set: true
+    cooldown: 60 # в секундах
+    
+  jellylegs:
+    enabled: true
+    max-level: 5
+    damage-reduction-per-level: 10.0
+    
+  magnet:
+    enabled: true
+    max-level: 3
+    radius-per-level: 3.0
+    speed: 0.5
+    pickup-delay: 10
+    affect-experience: true
+    
+  jumpboost:
+    enabled: true
+    max-level: 3
+    jump-level: 1
+    permanent: true
+    give-effect: true
+    
+  lavawalker:
+    enabled: true
+    max-level: 3
+    platform-material: MAGMA_BLOCK
+    platform-duration: 100
+    platform-radius: 2
+    prevent-lava-damage: true
+
+# Система наковальни
+anvil:
+  enabled: true
+  max-sharpness: 10
+  max-protection: 8
+  max-efficiency: 10
+  max-fortune: 7
+  max-unbreaking: 10
+  max-silk-touch: 3
+  
+  experience-multiplier: 100
+  level-multiplier: 1.5
+  max-cost: 10000
+  base-cost: 1.0
+  
+  # Специальные комбинации
+  special-combinations:
+    sharpness-7:
+      required-1: sharpness-5
+      required-2: sharpness-6
+      additional-cost: 64
+      material-cost:
+        DIAMOND: 64
+        
+    protection-5:
+      required-1: protection-4
+      required-2: protection-4
+      additional-cost: 50
+      material-cost:
+        NETHERITE_INGOT: 1
+        
+    efficiency-7:
+      required-1: efficiency-5
+      required-2: efficiency-6
+      additional-cost: 48
+      material-cost:
+        EMERALD: 32
+
+# Система получения
+drops:
+  enabled: true
+  from-bosses: true
+  from-named-mobs: true
+  from-dungeons: true
+  from-custom-mobs: true
+  
+  base-chance: 10.0
+  boss-chance: 25.0
+  named-mob-chance: 10.0
+  dungeon-chest-chance: 15.0
+  
+  min-level: 1
+  max-level: 5
+  boss-min-level: 3
+  boss-max-level: 5
+  
+  drop-types:
+    - WEAPON
+    - TOOL
+    - ARMOR
+    - SPECIAL
+    
+  # Настройки дропа с боссов
+  boss-drops:
+    ender_dragon:
+      enchants:
+        - vampirism
+        - godtouch
+      min-level: 3
+      max-level: 5
+      
+    wither:
+      enchants:
+        - poison
+        - oxidation
+      min-level: 3
+      max-level: 5
+
+# Совместимость
+compatibility:
+  worldguard:
+    enabled: true
+    check-flags: true
+    bypass-permission: customenchants.bypass.regions
+    flags:
+      - block-break
+      - interact
+      
+  griefprevention:
+    enabled: true
+    check-claims: true
+    
+  vault:
+    enabled: true
+    economy-enabled: true
+    price-multiplier: 1.0
+    
+  placeholderapi:
+    enabled: true
+    
+  mcmmo:
+    enabled: true
+    disable-on-mcmmo-break: true
+
+# Производительность
+performance:
+  async-block-breaking: true
+  async-entity-tracking: true
+  
+  max-blocks-per-tick: 25
+  max-entities-per-tick: 10
+  particle-limit: 50
+  effect-limit: 100
+  
+  cache-size: 1000
+  cache-ttl: 300
+  
+  disable-effects-below-tps: 18.0
+  reduce-particles-below-tps: 16.0
+  disable-async-below-tps: 14.0
+  
+  # Оптимизация для Aternos
+  aternos-optimization: true
+  reduce-check-distance: true
+  batch-particle-spawning: true
+
+# Сообщения
+messages:
+  prefix: "&6[CustomEnchants] &7"
+  
+  no-permission: "&cУ вас нет разрешения на использование этого!"
+  player-only: "&cЭту команду можно использовать только в игре!"
+  invalid-player: "&cИгрок не найден!"
+  reloaded: "&aКонфигурация успешно перезагружена!"
+  invalid-enchant: "&cЗачарование не найдено!"
+  
+  enchant-applied: "&aЗачарование &e{enchant} {level} &aприменено!"
+  enchant-removed: "&aЗачарование &e{enchant} &aудалено!"
+  max-level-reached: "&cДостигнут максимальный уровень зачарования!"
+  
+  anvil-too-expensive: "&cСлишком дорого! Нужно {cost} уровней."
+  anvil-success: "&aПредмет успешно улучшен!"
+  anvil-invalid-combination: "&cНельзя совместить эти предметы!"
+  anvil-cannot-afford: "&cУ вас недостаточно опыта!"
+  
+  rare-drop: "&6&l✦ &eВы получили редкую книгу зачарования: &6{enchant} &6✦"
+  boss-drop: "&4&l⚔ &cБосс уронил книгу зачарования: &4{enchant} &4⚔"
+  
+  # Сообщения для конкретных зачарований
+  megabulldozer-uses-left: "&eМега Бульдозер: &6{uses} использований осталось"
+  megabulldozer-broken: "&cЗачарование 'Мега Бульдозер' израсходовано!"
+  
+  vampirism-heal: "&c+{amount}❤"
+  poison-applied: "&aЯд наложен на цель!"
+  flash-activated: "&bФлэш активирован!"
+  detection-revealed: "&eВраг обнаружен!"
+  
+  # GUI сообщения
+  gui-title: "&8Кастомные зачарования"
+  gui-close: "&cЗакрыть"
+  gui-back: "&aНазад"
+  gui-next: "&aВперед"
+  gui-weapons: "&cОружие"
+  gui-tools: "&eИнструменты"
+  gui-armor: "&9Броня"
+  gui-special: "&dОсобые"
+
+# GUI настройки
+gui:
+  enabled: true
+  title: "&8Кастомные зачарования"
+  rows: 6
+  auto-refresh: true
+  refresh-interval: 20
+  
+  items:
+    weapon-slot:
+      material: DIAMOND_SWORD
+      slot: 10
+      name: "&cЗачарования оружия"
+      lore:
+        - "&7Мечи, топоры, луки"
+        - "&7Вампиризм, Яд, Опытный и др."
+        
+    tool-slot:
+      material: DIAMOND_PICKAXE
+      slot: 12
+      name: "&eЗачарования инструментов"
+      lore:
+        - "&7Кирки, лопаты, топоры"
+        - "&7Бур, Авто-плавка, Жила Miner"
+        
+    armor-slot:
+      material: DIAMOND_CHESTPLATE
+      slot: 14
+      name: "&9Зачарования брони"
+      lore:
+        - "&7Броня и ботинки"
+        - "&7Уклонение, Желе ноги, Магнит"
+        
+    special-slot:
+      material: ENCHANTED_BOOK
+      slot: 16
+      name: "&dОсобые зачарования"
+      lore:
+        - "&7Уникальные зачарования"
+        - "&7Божье касание, Мега Бульдозер"
+
+# База данных (MySQL/SQLite)
+database:
+  enabled: false
+  type: sqlite # sqlite или mysql
+  host: localhost
+  port: 3306
+  name: customenchants
+  username: root
+  password: ""
+  table-prefix: ce_
+  ssl: false
+  
+  # Настройки соединения
+  connection-pool:
+    max-pool-size: 10
+    min-idle: 5
+    connection-timeout: 30000
+    idle-timeout: 600000
+    max-lifetime: 1800000
+
+# Отладка
+debug:
+  enabled: false
+  log-events: false
+  log-database: false
+  log-performance: false
+  trace-errors: true
